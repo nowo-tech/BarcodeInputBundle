@@ -7,6 +7,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+- [[1.2.2] - 2026-12-13](#122---2026-12-13)
 - [[1.2.1] - 2026-11-26](#121---2026-11-26)
 - [[1.2.0] - 2026-11-23](#120---2026-11-23)
 - [[1.1.4] - 2026-10-25](#114---2026-10-25)
@@ -22,10 +23,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-13
+
 ### Changed
 
 - PHP 8.6 and Symfony 8.2 support in CI (both stable, no allowed failures): `composer.json` allows PHP below 8.7 (was below 8.6) and `.github/workflows/forward-compat.yml` runs PHP 8.6 / Symfony 8.1 and PHP 8.5 / Symfony 8.2 cells.
 - Demo: Symfony 8.2.
+
+[1.2.2]: https://github.com/nowo-tech/BarcodeInputBundle/releases/tag/v1.2.2
 
 ## [1.2.1] - 2026-11-26
 
