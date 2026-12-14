@@ -23,6 +23,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Documentation
+
+- REQ-RUNTIME-004: new "Runtime settings" section in docs/CONFIGURATION.md. None of the settings is DB-capable (they
+  are `BarcodeType` option defaults; `max_length` is a fail-closed input bound treated as a security control, the rest
+  is input normalisation, scanner hints, presentation or theme wiring), so the bundle has no settings port and no
+  `runtime_settings` option. No code change.
+
 ## [1.2.2] - 2026-12-13
 
 ### Changed

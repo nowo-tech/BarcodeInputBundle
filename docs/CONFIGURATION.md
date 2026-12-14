@@ -12,6 +12,7 @@ Configuration root: `nowo_barcode_input`
 - [Assets package](#assets-package)
 - [Translations](#translations)
 - [Translation overrides](#translation-overrides)
+- [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)
 
 ## Bundle configuration
 
@@ -108,3 +109,24 @@ Example:
 scan.button: 'Escanear'
 field.placeholder: 'Introduce o escanea un código de barras'
 ```
+
+## Runtime settings (REQ-RUNTIME-004)
+
+**None DB-capable; every setting is env-only, so the bundle has no settings port, no Instance Settings section and no
+`runtime_settings` option.** This is the documentation-only path of REQ-RUNTIME-004 (rule 6).
+
+Every key is a default of the `BarcodeType` form options, and every field can override it with the option of the same
+name (see [USAGE.md](USAGE.md)). None is a value a host would put in `.env` (no endpoint, credential, retention,
+timeout or sender). `max_length` bounds what a submission may contain and fails closed (a longer value makes the field
+invalid, it is never truncated), so it is treated as a **security control** and never comes from the database. The
+bundle has no database and must work without one.
+
+| Key | Type | Default | Secret | Env-only | Why env-only |
+| --- | --- | --- | --- | --- | --- |
+| `max_length` | int (1–256) | `128` | no | yes | **security control**: upper bound of the accepted barcode length (fail-closed); per-field `max_length` option |
+| `trim_whitespace` | bool | `true` | no | yes | input normalisation applied on submit (per-field option) |
+| `formats` | list | `ean_13`, `ean_8`, `code_128`, `code_39`, `upc_a` | no | yes | scanner hints, validated against the supported symbologies when the container is built (per-field option) |
+| `enable_scanner`, `facing_mode` | bool / enum | `true` / `environment` | no | yes | presentation defaults of the widget (per-field options) |
+| `form_theme` | enum | `form_div_layout.html.twig` | no | yes | compile-time wiring: selects the Twig form theme prepended to `twig.form_themes` |
+
+The bundle owns no secret, stores nothing and makes no outbound request.
