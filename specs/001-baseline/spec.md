@@ -129,7 +129,7 @@ As an integrator, I pick a Twig form theme matching Bootstrap, Foundation, Tailw
 
 ## Success Criteria
 
-- **SC-001**: **35/35** files under `src/` mapped in [`code-inventory.md`](code-inventory.md).
+- **SC-001**: **39/39** files under `src/` mapped (audited 2026-12-17, v1.2.2) in [`code-inventory.md`](code-inventory.md).
 - **SC-002**: Config keys match `Configuration.php` and `docs/CONFIGURATION.md`.
 - **SC-003**: PHPUnit + PHPStan + Vitest pass (`composer qa`, `make test-ts`).
 - **SC-004**: Camera scan fills input and produces correct normalized value in browser tests.

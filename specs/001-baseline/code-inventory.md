@@ -2,7 +2,7 @@
 
 **Baseline spec**: [`spec.md`](spec.md)  
 **Package**: `nowo-tech/barcode-input-bundle`  
-**Last audited**: 2026-10-20
+**Last audited**: 2026-12-17 (v1.2.2; 4 co-located Vitest files mapped)
 
 This file proves that **every source artifact** under `src/` is referenced by the baseline specification. Co-located Vitest files enforce frontend contracts; PHPUnit covers PHP under `tests/`.
 
@@ -35,6 +35,10 @@ This file proves that **every source artifact** under `src/` is referenced by th
 | `barcode-input-lib.test.ts` | Library contract tests | FR-UI-001 |
 | `barcode-input.test.ts` | Entry contract tests | FR-LEGACY-001 |
 | `nowo-barcode-input-element.test.ts` | Custom element tests | FR-UI-002 |
+| `barcode-input-scanner.test.ts` | Camera scan tests (ZXing reader mocked: start, decode, stop, reset) | FR-UI-001 |
+| `logger.test.ts` | Bundle logger tests (debug logging, once-guard registry reset) | FR-UI-003 |
+| `logger-once.test.ts` | Script banner printed once per page, even when the script loads twice (REQ-ASSETS-005) | FR-UI-003 |
+| `logger-quiet.test.ts` | Quiet switch of the script banner (`data-nowo-console="quiet"` / `NOWO_CONSOLE`) | FR-UI-003 |
 
 ## Legacy JavaScript (`src/Resources/public/`)
 
@@ -82,9 +86,11 @@ This file proves that **every source artifact** under `src/` is referenced by th
 | --- | ---: | ---: |
 | PHP classes | 7 | 7 |
 | TypeScript production | 5 | 5 |
-| Vitest co-located | 3 | 3 |
+| Vitest co-located | 7 | 7 |
 | Legacy JS | 1 | 1 |
 | Symfony config | 1 | 1 |
 | Twig themes | 11 | 11 |
 | Translations | 7 | 7 |
-| **Total** | **35** | **35** |
+| **Total** | **39** | **39** |
+
+Audit command: `git ls-files src | wc -l` → **39** (2026-12-17, v1.2.2); every tracked file under `src/` is a row of this inventory.
